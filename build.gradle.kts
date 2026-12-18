@@ -10,7 +10,7 @@ plugins {
 val modId = "appliede"
 
 base.archivesName = modId
-version = "0.14.3-fix2"
+version = "0.14.3-fix3"
 group = "gripe.90"
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)

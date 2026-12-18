@@ -34,7 +34,6 @@ public class CraftingPlanMixin {
                 .filter(key -> key instanceof EMCKey)
                 .map(key -> BigInteger.valueOf(counter.get(key)).multiply(TIER_LIMIT.pow(((EMCKey) key).getTier() - 1)))
                 .reduce(BigInteger.ZERO, BigInteger::add);
-
     }
 
     @Inject(method = "<init>", at = @At("RETURN"))
@@ -96,6 +95,7 @@ public class CraftingPlanMixin {
                 .stream()
                 .filter((IPatternDetails pattern) -> pattern instanceof TransmutationPattern
                         && pattern.getPrimaryOutput().what() instanceof EMCKey)
+                .toList()
                 .forEach(patternTimes::remove);
 
         // Remove unbatched EMC from used items
